@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/rmgpanw/nhsbsa/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/rmgpanw/nhsbsa/blob/v0.1.1/DESCRIPTION)
 
 Warwick A (2026). *nhsbsa: Client for the NHS Business Services
 Authority Open Data Portal*. R package version 0.1.1,
