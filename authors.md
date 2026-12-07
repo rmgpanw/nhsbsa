@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/rmgpanw/nhsbsa/blob/main/DESCRIPTION)
 
 Warwick A (2026). *nhsbsa: Client for the NHS Business Services
-Authority Open Data Portal*. R package version 0.1.0,
+Authority Open Data Portal*. R package version 0.1.1,
 <https://github.com/rmgpanw/nhsbsa>.
 
     @Manual{,
       title = {nhsbsa: Client for the NHS Business Services Authority Open Data Portal},
       author = {Alasdair Warwick},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.1},
       url = {https://github.com/rmgpanw/nhsbsa},
     }

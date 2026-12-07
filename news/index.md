@@ -1,6 +1,6 @@
 # Changelog
 
-## nhsbsa (development version)
+## nhsbsa 0.1.1
 
 - [`nhsbsa_datastore_search_sql()`](https://rmgpanw.github.io/nhsbsa/reference/nhsbsa_datastore_search_sql.md)
   now returns results with more than 32,000 rows. The portal does not
