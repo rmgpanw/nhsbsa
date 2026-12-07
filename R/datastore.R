@@ -137,6 +137,12 @@ nhsbsa_datastore_search <- function(
 #' @return A tibble with one row per record returned by the query. With
 #'   `.return_raw = TRUE`, the parsed response envelope as a list.
 #'
+#'   Results with more than 32,000 rows are not returned in the API response:
+#'   the portal saves them to temporary files and returns links instead. In
+#'   that case the files are downloaded and read, and every column is returned
+#'   as text, because the files carry no column types and long identifiers
+#'   (such as SNOMED CT codes) would change if read as numbers.
+#'
 #' @seealso [nhsbsa_datastore_search()] for a parameterised search.
 #'
 #' @export
@@ -175,7 +181,50 @@ nhsbsa_datastore_search_sql <- function(resource_id, sql, .return_raw = FALSE) {
   if (isFALSE(result$success)) {
     nhsbsa_abort_api_error(list(message = result$message))
   }
+  # Results over the portal's inline limit (32,000 rows) come back as links to
+  # temporary files instead of rows. The links sit one level above where rows
+  # would be (`result$gc_urls`, not `result$result$records`); check both.
+  gc_urls <- result$gc_urls %||% result$result$gc_urls
+  if (length(result$result$records) == 0 && length(gc_urls) > 0) {
+    return(nhsbsa_read_gc_urls(gc_urls))
+  }
   nhsbsa_records_to_tibble(result$result$records)
+}
+
+# Download and read the temporary result files a large `datastore_search_sql`
+# query is saved to. Each link is a gzipped CSV with a header row; a large
+# result may be split over several. The files carry no column types, so every
+# column is read as text: guessing would silently change long identifiers such
+# as SNOMED CT codes, which do not fit exactly in a double.
+nhsbsa_read_gc_urls <- function(gc_urls, call = rlang::caller_env()) {
+  urls <- purrr::map_chr(gc_urls, function(x) as.character(x$url))
+  nhsbsa_inform(
+    c(
+      "i" = "The result has more than 32,000 rows, so the portal saved it to
+             {length(urls)} temporary file{?s}; downloading.",
+      "i" = "Every column is returned as text. Convert columns as needed."
+    ),
+    class = "nhsbsa_sql_result_files"
+  )
+  purrr::map(urls, function(url) {
+    dest <- tempfile(fileext = ".csv.gz")
+    on.exit(unlink(dest), add = TRUE)
+    nhsbsa_download_file(nhsbsa_escape_gc_url(url), dest, call = call)
+    utils::read.csv(
+      gzfile(dest),
+      colClasses = "character",
+      check.names = FALSE,
+      na.strings = ""
+    ) |>
+      tibble::as_tibble()
+  }) |>
+    dplyr::bind_rows()
+}
+
+# The links name the table in backticks, which the storage server rejects
+# unless they are percent-encoded.
+nhsbsa_escape_gc_url <- function(url) {
+  gsub("`", "%60", url, fixed = TRUE)
 }
 
 # Warn when a datastore_search returned fewer rows than match the query, telling
