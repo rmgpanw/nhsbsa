@@ -21,6 +21,10 @@ knitr::opts_chunk$set(
 [![R-CMD-check](https://github.com/rmgpanw/nhsbsa/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rmgpanw/nhsbsa/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/rmgpanw/nhsbsa/graph/badge.svg)](https://app.codecov.io/gh/rmgpanw/nhsbsa)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![CRAN status](https://www.r-pkg.org/badges/version/nhsbsa)](https://CRAN.R-project.org/package=nhsbsa)
+[![CRAN monthly downloads](https://cranlogs.r-pkg.org/badges/last-month/nhsbsa)](https://CRAN.R-project.org/package=nhsbsa)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/nhsbsa)](https://CRAN.R-project.org/package=nhsbsa)
+[![Repo Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 <!-- badges: end -->
 
 `nhsbsa` is a low-level R client for the [NHS Business Services Authority
