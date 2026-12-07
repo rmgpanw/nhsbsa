@@ -21,6 +21,12 @@ envelope instead of the processed result. Defaults to \code{FALSE}.}
 \value{
 A tibble with one row per record returned by the query. With
 \code{.return_raw = TRUE}, the parsed response envelope as a list.
+
+Results with more than 32,000 rows are not returned in the API response:
+the portal saves them to temporary files and returns links instead. In
+that case the files are downloaded and read, and every column is returned
+as text, because the files carry no column types and long identifiers
+(such as SNOMED CT codes) would change if read as numbers.
 }
 \description{
 Wraps the CKAN \code{datastore_search_sql} action, which runs a read-only SQL query

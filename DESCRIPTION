@@ -29,7 +29,8 @@ Imports:
     purrr,
     rlang,
     stringr,
-    tibble
+    tibble,
+    utils
 Suggests:
     curl,
     httptest2,

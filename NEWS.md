@@ -1,3 +1,10 @@
+# nhsbsa (development version)
+
+* `nhsbsa_datastore_search_sql()` now returns results with more than 32,000
+  rows. The portal does not send such results back directly; it saves them to
+  temporary files and returns links. These files are now downloaded and read,
+  with every column returned as text (#6).
+
 # nhsbsa 0.1.0
 
 * Initial release: a low-level client for the NHS Business Services Authority
