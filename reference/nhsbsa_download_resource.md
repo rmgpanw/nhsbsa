@@ -85,9 +85,9 @@ path <- nhsbsa_download_resource(
   directory = tempdir()
 )
 #> ℹ Downloading "BNF_CODE_CURRENT_202503_VERSION_88" to
-#>   /tmp/RtmpXeEQAP/bnf_code_current_202503_version_88.csv.
+#>   /tmp/RtmpS7vK76/bnf_code_current_202503_version_88.csv.
 path
-#> [1] "/tmp/RtmpXeEQAP/bnf_code_current_202503_version_88.csv"
+#> [1] "/tmp/RtmpS7vK76/bnf_code_current_202503_version_88.csv"
 
 # ...or by its exact id. An existing file is not re-downloaded unless
 # `overwrite = TRUE`, so this call short-circuits and returns the path.
@@ -96,7 +96,7 @@ nhsbsa_download_resource(
   resource_id = resources$id[[1]],
   directory = tempdir()
 )
-#> ℹ /tmp/RtmpXeEQAP/bnf_code_current_202503_version_88.csv already exists;
+#> ℹ /tmp/RtmpS7vK76/bnf_code_current_202503_version_88.csv already exists;
 #>   skipping download.
 #> ℹ Set `overwrite = TRUE` to download it again.
 ```

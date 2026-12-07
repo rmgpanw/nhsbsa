@@ -69,11 +69,11 @@ Find datasets — list every id, or search:
 
 datasets <- nhsbsa_package_list()
 length(datasets)
-#> [1] 2217
+#> [1] 2281
 
 hits <- nhsbsa_package_search(q = "prescribing", rows = 5)
 hits$count
-#> [1] 661
+#> [1] 732
 ```
 
 Browsing the [portal website](https://opendata.nhsbsa.net) and clicking
@@ -96,7 +96,7 @@ default. Exclude that organisation to match the website’s count:
 nhsbsa_package_search(
   fq = 'tags:"Prescribing" -organization:freedom-of-information-disclosure-log'
 )$count
-#> [1] 5
+#> [1] 6
 ```
 
 List a dataset’s resources (files), including each file’s download URL:
