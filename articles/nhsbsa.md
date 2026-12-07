@@ -271,7 +271,7 @@ returns that table to work with:
 ``` r
 
 nhsbsa_package_search(q = "prescribing", rows = 5)
-#> <nhsbsa package search> 732 datasets found
+#> <nhsbsa package search> 733 datasets found
 #> Showing the first 5; increase `rows` for more.
 #> # A tibble: 5 × 5
 #>   name                        title organisation num_resources metadata_modified
@@ -353,7 +353,7 @@ path <- nhsbsa_download_resource(
   directory = tempdir()
 )
 #> ℹ Downloading "BNF_CODE_CURRENT_202503_VERSION_88" to
-#>   /tmp/RtmpfLt227/bnf_code_current_202503_version_88.csv.
+#>   /tmp/Rtmp3f1A2O/bnf_code_current_202503_version_88.csv.
 basename(path)
 #> [1] "bnf_code_current_202503_version_88.csv"
 ```

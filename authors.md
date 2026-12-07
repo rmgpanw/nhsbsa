@@ -8,16 +8,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/rmgpanw/nhsbsa/blob/v0.1.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/rmgpanw/nhsbsa/blob/main/DESCRIPTION)
 
 Warwick A (2026). *nhsbsa: Client for the NHS Business Services
-Authority Open Data Portal*. R package version 0.1.1,
+Authority Open Data Portal*. R package version 0.1.1.9000,
 <https://github.com/rmgpanw/nhsbsa>.
 
     @Manual{,
       title = {nhsbsa: Client for the NHS Business Services Authority Open Data Portal},
       author = {Alasdair Warwick},
       year = {2026},
-      note = {R package version 0.1.1},
+      note = {R package version 0.1.1.9000},
       url = {https://github.com/rmgpanw/nhsbsa},
     }
