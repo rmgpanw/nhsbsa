@@ -1,6 +1,6 @@
 Package: nhsbsa
 Title: Client for the NHS Business Services Authority Open Data Portal
-Version: 0.1.0
+Version: 0.1.1
 Authors@R:
     person("Alasdair", "Warwick", , "alasdair.warwick.19@ucl.ac.uk",
            role = c("aut", "cre", "cph"),

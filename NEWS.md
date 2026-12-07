@@ -1,4 +1,4 @@
-# nhsbsa (development version)
+# nhsbsa 0.1.1
 
 * `nhsbsa_datastore_search_sql()` now returns results with more than 32,000
   rows. The portal does not send such results back directly; it saves them to
