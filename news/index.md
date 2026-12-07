@@ -1,6 +1,17 @@
 # Changelog
 
+## nhsbsa (development version)
+
+- [`nhsbsa_datastore_search_sql()`](https://rmgpanw.github.io/nhsbsa/reference/nhsbsa_datastore_search_sql.md)
+  now returns results with more than 32,000 rows. The portal does not
+  send such results back directly; it saves them to temporary files and
+  returns links. These files are now downloaded and read, with every
+  column returned as text
+  ([\#6](https://github.com/rmgpanw/nhsbsa/issues/6)).
+
 ## nhsbsa 0.1.0
+
+CRAN release: 2026-08-07
 
 - Initial release: a low-level client for the NHS Business Services
   Authority (NHSBSA) Open Data Portal, a CKAN data catalogue.

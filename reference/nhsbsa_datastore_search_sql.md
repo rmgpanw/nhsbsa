@@ -37,6 +37,12 @@ nhsbsa_datastore_search_sql(resource_id, sql, .return_raw = FALSE)
 A tibble with one row per record returned by the query. With
 `.return_raw = TRUE`, the parsed response envelope as a list.
 
+Results with more than 32,000 rows are not returned in the API response:
+the portal saves them to temporary files and returns links instead. In
+that case the files are downloaded and read, and every column is
+returned as text, because the files carry no column types and long
+identifiers (such as SNOMED CT codes) would change if read as numbers.
+
 ## See also
 
 [`nhsbsa_datastore_search()`](https://rmgpanw.github.io/nhsbsa/reference/nhsbsa_datastore_search.md)
@@ -53,16 +59,16 @@ nhsbsa_datastore_search_sql(
 #> # A tibble: 10 × 3
 #>    YEAR_MONTH PCO_CODE ITEMS
 #>         <int> <chr>    <int>
-#>  1     202401 -            3
-#>  2     202401 -            1
+#>  1     202401 -            2
+#>  2     202401 -           45
 #>  3     202401 -            6
-#>  4     202401 -            1
-#>  5     202401 -            4
+#>  4     202401 -           45
+#>  5     202401 -           10
 #>  6     202401 -            1
-#>  7     202401 -            1
+#>  7     202401 -            2
 #>  8     202401 -            1
-#>  9     202401 -            2
-#> 10     202401 -            5
+#>  9     202401 -            1
+#> 10     202401 -            1
 
 # Filter by value with a WHERE clause (the reliable way to filter)
 nhsbsa_datastore_search_sql(
@@ -75,16 +81,16 @@ nhsbsa_datastore_search_sql(
 #> # A tibble: 10 × 3
 #>    PCO_CODE BNF_CHEMICAL_SUBSTANCE ITEMS
 #>    <chr>    <chr>                  <int>
-#>  1 W2U3Z    1106000AI                  1
-#>  2 W2U3Z    0501013B0                  7
-#>  3 W2U3Z    0901011P0                  2
-#>  4 W2U3Z    1305030C0                  1
-#>  5 W2U3Z    0601022B0                  8
-#>  6 W2U3Z    1304000V0                  3
-#>  7 W2U3Z    1001030U0                  2
-#>  8 W2U3Z    0601022B0                  4
-#>  9 W2U3Z    1314000H0                  5
-#> 10 W2U3Z    0905011D0                  4
+#>  1 W2U3Z    0104020L0                  1
+#>  2 W2U3Z    0205051M0                  2
+#>  3 W2U3Z    1001030C0                  8
+#>  4 W2U3Z    0704020AE                  1
+#>  5 W2U3Z    0208020Y0                  2
+#>  6 W2U3Z    1305020C0                  1
+#>  7 W2U3Z    0401010Z0                  3
+#>  8 W2U3Z    0208020V0                  1
+#>  9 W2U3Z    0205051R0                 53
+#> 10 W2U3Z    0401020K0                  1
 
 # Aggregate server-side: total items prescribed per organisation
 nhsbsa_datastore_search_sql(

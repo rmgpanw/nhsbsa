@@ -138,7 +138,7 @@ pkg
 #> <nhsbsa dataset> "english-prescribing-data-epd"
 #> Title: RETIRED - English Prescribing Dataset (EPD)
 #> Organisation: Community Prescribing & Dispensing
-#> Modified: 2026-03-06
+#> Modified: 2026-12-02
 #> Resources: 138
 #> Tags: Prescribing, Prescriptions
 #> Use `tibble::as_tibble()` for its resources.
@@ -194,7 +194,7 @@ there map onto API calls:
   ``` r
 
   nhsbsa_package_search(fq = 'tags:"Prescribing"')$count
-  #> [1] 17
+  #> [1] 18
   ```
 
   This returns *more* datasets than the website shows for the same tag,
@@ -214,9 +214,10 @@ there map onto API calls:
     pull(title)
   #> [1] "English Prescribing Dataset (EPD) with SNOMED Code"          
   #> [2] "Prescription Cost Analysis (PCA) Monthly Administrative Data"
-  #> [3] "Prescription Cost Analysis (PCA) Annual Statistics"          
-  #> [4] "Missing Scottish Dispensing Data from June 2023 to June 2024"
-  #> [5] "RETIRED - English Prescribing Dataset (EPD)"
+  #> [3] "BNF SNOMED Mapping"                                          
+  #> [4] "RETIRED - English Prescribing Dataset (EPD)"                 
+  #> [5] "Prescription Cost Analysis (PCA) Annual Statistics"          
+  #> [6] "Missing Scottish Dispensing Data from June 2023 to June 2024"
   ```
 
   Tags are case-sensitive; list them with
@@ -250,14 +251,14 @@ search the ids yourself:
 
 datasets <- nhsbsa_package_list()
 length(datasets)
-#> [1] 2218
+#> [1] 2281
 head(datasets)
 #> [1] "03449"                                           
 #> [2] "03500"                                           
-#> [3] "baby-loss-certificate-key-performance-indicators"
-#> [4] "bnf-code-information-current-year"               
-#> [5] "bnf-code-information-historic"                   
-#> [6] "bnf-code-information-monthly-changes"
+#> [3] "03962"                                           
+#> [4] "04250"                                           
+#> [5] "baby-loss-certificate-key-performance-indicators"
+#> [6] "bnf-code-information-current-year"
 ```
 
 When you do not already know the id, search for one with
@@ -270,16 +271,16 @@ returns that table to work with:
 ``` r
 
 nhsbsa_package_search(q = "prescribing", rows = 5)
-#> <nhsbsa package search> 661 datasets found
+#> <nhsbsa package search> 732 datasets found
 #> Showing the first 5; increase `rows` for more.
 #> # A tibble: 5 × 5
 #>   name                        title organisation num_resources metadata_modified
 #>   <chr>                       <chr> <chr>                <int> <chr>            
-#> 1 prescriber-details          Pres… community_p…            48 2026-07-29T11:29…
+#> 1 prescriber-details          Pres… community_p…            53 2026-12-02T15:19…
 #> 2 foi-03835                   FOI-… freedom-of-…            41 2026-06-16T12:59…
-#> 3 english-prescribing-data-e… RETI… community_p…           138 2026-03-06T12:49…
-#> 4 hospital-prescribing-dispe… Hosp… community_p…           114 2026-07-22T08:04…
-#> 5 english-prescribing-datase… Engl… community_p…            67 2026-07-22T14:12…
+#> 3 english-prescribing-data-e… RETI… community_p…           138 2026-12-02T11:22…
+#> 4 hospital-prescribing-dispe… Hosp… community_p…           118 2026-12-02T11:48…
+#> 5 english-prescribing-datase… Engl… community_p…            71 2026-12-02T11:52…
 ```
 
 ### Inspect a dataset’s resources
@@ -352,7 +353,7 @@ path <- nhsbsa_download_resource(
   directory = tempdir()
 )
 #> ℹ Downloading "BNF_CODE_CURRENT_202503_VERSION_88" to
-#>   /tmp/RtmppEvjVl/bnf_code_current_202503_version_88.csv.
+#>   /tmp/RtmpoqIeyf/bnf_code_current_202503_version_88.csv.
 basename(path)
 #> [1] "bnf_code_current_202503_version_88.csv"
 ```
@@ -439,7 +440,7 @@ nhsbsa_datastore_search(
 #> 2 -            2
 #> 3 -            1
 #> 4 -            1
-#> 5 -           21
+#> 5 -            1
 ```
 
 CKAN’s `datastore_search` also defines `filters` (exact field matching)
@@ -470,11 +471,11 @@ nhsbsa_datastore_search_sql(
 #> # A tibble: 5 × 3
 #>   PCO_CODE BNF_CHEMICAL_SUBSTANCE ITEMS
 #>   <chr>    <chr>                  <int>
-#> 1 W2U3Z    0407020AD                  1
-#> 2 W2U3Z    2122                       1
-#> 3 W2U3Z    020400080                  1
-#> 4 W2U3Z    0101021B0                  1
-#> 5 W2U3Z    0205052AE                  1
+#> 1 W2U3Z    0407010F0                  3
+#> 2 W2U3Z    0304010E0                  3
+#> 3 W2U3Z    0205051L0                  4
+#> 4 W2U3Z    0501021L0                  1
+#> 5 W2U3Z    0204000R0                  1
 ```
 
 ``` r

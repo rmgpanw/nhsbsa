@@ -45,7 +45,7 @@ to find datasets by tag.
 # All tags
 tags <- nhsbsa_tag_list()
 length(tags)
-#> [1] 1074
+#> [1] 1140
 
 # Only tags containing a given string
 nhsbsa_tag_list(query = "prescribing")
@@ -53,6 +53,5 @@ nhsbsa_tag_list(query = "prescribing")
 #>  [3] "Hypnotic Prescribing Data"  "prescribing data"          
 #>  [5] "Prison Prescribing"         "prescribing"               
 #>  [7] "Prescribing data"           "secondary care prescribing"
-#>  [9] "Hospital Prescribing"       "Dental prescribing"        
-#> [11] "Prescribing Data"          
+#>  [9] "Hospital Prescribing"       "Prescribing Data"          
 ```

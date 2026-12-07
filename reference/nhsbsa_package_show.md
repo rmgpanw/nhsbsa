@@ -44,7 +44,7 @@ metadata
 #> <nhsbsa dataset> "english-prescribing-data-epd"
 #> Title: RETIRED - English Prescribing Dataset (EPD)
 #> Organisation: Community Prescribing & Dispensing
-#> Modified: 2026-03-06
+#> Modified: 2026-12-02
 #> Resources: 138
 #> Tags: Prescribing, Prescriptions
 #> Use `tibble::as_tibble()` for its resources.

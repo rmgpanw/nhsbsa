@@ -57,7 +57,7 @@ package, not here.
 - `lintr::lint_package()` — lint. `air format .` — format.
 - `devtools::document()` — regenerate docs. `devtools::check()` — R CMD
   check.
-- [`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+- [`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
   — UK English spell check.
 
 When recording new fixtures, keep `with_mock_dir()` directory names
