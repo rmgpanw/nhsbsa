@@ -99,7 +99,7 @@ nhsbsa_package_search(
 
 # Page through results with `rows` and `start`
 nhsbsa_package_search(q = "dental", rows = 10, start = 10)
-#> <nhsbsa package search> 315 datasets found
+#> <nhsbsa package search> 316 datasets found
 #> Showing the first 10; increase `rows` for more.
 #> # A tibble: 10 × 5
 #>    name                       title organisation num_resources metadata_modified

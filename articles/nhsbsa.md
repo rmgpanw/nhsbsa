@@ -251,7 +251,7 @@ search the ids yourself:
 
 datasets <- nhsbsa_package_list()
 length(datasets)
-#> [1] 2282
+#> [1] 2284
 head(datasets)
 #> [1] "03449"                                           
 #> [2] "03500"                                           
@@ -353,7 +353,7 @@ path <- nhsbsa_download_resource(
   directory = tempdir()
 )
 #> ℹ Downloading "BNF_CODE_CURRENT_202503_VERSION_88" to
-#>   /tmp/Rtmp3f1A2O/bnf_code_current_202503_version_88.csv.
+#>   /tmp/Rtmp6fJV63/bnf_code_current_202503_version_88.csv.
 basename(path)
 #> [1] "bnf_code_current_202503_version_88.csv"
 ```
